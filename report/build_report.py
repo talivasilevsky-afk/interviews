@@ -107,14 +107,20 @@ page(f'''
 ''')
 
 def finding(no, title, voice, paras, panels, sowhat):
+    purpose, line, stats = sowhat
     ps = "".join(f"<p>{p}</p>" for p in paras)
+    st = "".join(f'<div class="stat"><b>{b}</b><span>{t}</span></div>' for b, t in stats)
     page(f'''
 <span class="label">Finding {no}</span>
 <h2 class="corner">{title}</h2>
 <p class="voice-m">{voice}</p>
 <div class="body">{ps}</div>
 {panels}
-<div class="sowhat"><span class="label">What it means for marketers</span><p class="voice-s">{sowhat}</p></div>
+<div class="sowhat">
+  <span class="label legend">What it means for marketers</span>
+  <div class="col"><span class="label dim">Purpose</span><p class="purpose">{purpose}</p><p class="voice-s">{line}</p></div>
+  <div class="col reason"><span class="label dim">Reason</span><div class="stats2">{st}</div></div>
+</div>
 ''')
 
 finding("01", "AI is a daily habit, and it lives in the creative and research work.",
@@ -124,7 +130,7 @@ finding("01", "AI is a daily habit, and it lives in the creative and research wo
   {bars([("Professional research",74,113),("Content creation: writing, marketing copy",72,109),("Business data analysis",70,107),("Design or visual assets",44,67),("Drafting client emails or proposals",36,55),("Admin: email, calendar, scheduling",25,38)])}</div>
   <div class="panel"><span class="label">How often do you use AI at work?</span><p class="q">n = 152</p>
   {stack([("Every day",80,"c1"),("A few times a week",18,"c2"),("Weekly or less",2,"c3")],"Every day 80%, a few times a week 18%, weekly or less 2%")}</div>''',
-  "“Do you use AI?” no longer sets one agency apart from another. What matters now is which parts of the business it reaches.")
+  ('Point AI at the parts of the business it hasn’t reached yet.', 'Reporting, status and decision data are where the next gains are.', [('80%', 'use AI every working day'), ('25%', 'use it for admin work')]))
 
 finding("02", "The next handoff is operations, and owners want it most.",
   "Only 5% would hand none of these tasks to AI.",
@@ -133,7 +139,7 @@ finding("02", "The next handoff is operations, and owners want it most.",
   <div class="legend"><span><i class="o"></i>Owners & partners</span><span><i class="e"></i>Employees</span></div>
   {pairs([("Pulling together data & insights for decisions",80,78),("Tracking progress, deadlines & team alignment",71,29),("Invoicing, financial paperwork & chasing payments",62,None),("Prioritising & organising my tasks",None,53),("Drafting documents, proposals & client comms",45,38),("Email, calendar & meeting scheduling",42,30),("Lead generation",41,None),("Overseeing work quality & professional research",33,13)])}
   <p class="note">Owners and employees saw slightly different lists. “Not asked” means that option wasn’t offered to that group.</p></div>''',
-  "Owners want to stop spending their time on oversight and money admin. Talk about visibility and control to owners, and about protecting time to their teams.")
+  ('Talk about visibility and control to owners, and about protecting time to their teams.', 'The same help answers a different need for each.', [('71%', 'of owners would hand AI progress tracking'), ('53%', 'of employees want help prioritising tasks')]))
 
 finding("03", "Quality is the barrier. Price isn’t.",
   "Three in four hesitant employees say the same thing: they don’t trust it to get things right.",
@@ -143,7 +149,7 @@ finding("03", "Quality is the barrier. Price isn’t.",
   {bars([("The output isn’t good enough",54,77),("Data safety & client confidentiality",41,58),("I prefer working with humans",23,33),("Too much effort to learn & set up",10,14),("Too expensive",3,4)])}</div>
   <div class="panel"><span class="label">Employees: how would you feel working with an AI business assistant?</span><p class="q">n = 86</p>
   {stack([("I’d embrace it",22,"c1"),("I’d give it a fair try",41,"c2"),("Cautious: show me first",35,"c4"),("Reluctant",2,"c3")],"Embrace 22%, try 41%, cautious 35%, reluctant 2%")}</div>''',
-  "Lead with proof of accuracy and a clear story on data handling, not discounts. To win over sceptics, show the work: examples, output people can check, and a human review before anything goes out.")
+  ('Lead with proof of accuracy and safe data handling, not discounts.', 'Show the work: real examples, output people can check, and a human review before anything goes out.', [('54%', 'say the output isn’t good enough'), ('3%', 'say price is the problem')]))
 
 finding("04", "Owners and their teams aren’t feeling the same pain.",
   "On every area both groups rated, employees were more frustrated.",
@@ -154,7 +160,7 @@ finding("04", "Owners and their teams aren’t feeling the same pain.",
   {dumbbell()}
   <div class="owner-only"><span class="label">Owners only</span>
   {bars([("New clients & a steady stream of work",70,None),("Making informed strategic decisions",60,None),("Charging & collecting payment",49,None)], top=0).replace('%</span>','</span>').replace('<span class="v">70</span>','<span class="v">4.9</span>').replace('<span class="v">60</span>','<span class="v">4.2</span>').replace('<span class="v">49</span>','<span class="v">3.5</span>')}</div></div>''',
-  "Inside one agency, the person who buys and the people who use feel different problems. Speak to growth and decisions for the owner, and to pace and coordination for the team.")
+  ('Pitch growth and decisions to the owner, and pace and coordination to the team.', 'Inside one agency, the person who buys and the people who use feel different problems.', [('4.9', 'of 7: owners’ frustration with winning new clients'), ('4.9 vs 3.0', 'workload frustration, employees vs owners')]))
 
 finding("05", "New business and big decisions still sit on the owner’s desk.",
   "Only a third of owners say they generally feel on top of things.",
@@ -166,7 +172,7 @@ finding("05", "New business and big decisions still sit on the owner’s desk.",
   </div>
   <div class="panel"><span class="label">Owners: which of these do you relate to?</span><p class="q">Pick up to 3 · n = 66</p>
   {bars([("I generally feel I’m on top of things",32,21),("I really enjoy the managerial side of my work",30,20),("I’m wasting time chasing people: employees, vendors, clients",26,17),("I’m busy putting out fires",20,13),("I spend more time managing than doing the work I love",18,12),("Things fall through the cracks more than I’d like",17,11)])}</div>''',
-  "Agency owners are the bottleneck for growth. Anything that gives them back hours on business development, or a clearer view of the numbers, solves a real problem.")
+  ('Give owners back hours on new business and a clearer view of the numbers.', 'The owner is the bottleneck for growth.', [('70%', 'of owners run new business themselves'), ('94%', 'make strategic decisions themselves')]))
 
 finding("06", "For teams, the drag is waiting, rework and things slipping between people.",
   "Four in ten say things fall through the cracks between people.",
@@ -175,7 +181,7 @@ finding("06", "For teams, the drag is waiting, rework and things slipping betwee
   {bars([("Waiting for answers or approvals",48,41),("Rework from unclear briefs or last-minute changes",38,33),("Juggling too many tools & systems",35,30),("Too many meetings & interruptions",35,30),("Unclear or shifting priorities",31,27),("Chasing people for inputs I need",29,25),("Admin: emails, scheduling, reporting",22,19)])}</div>
   <div class="panel"><span class="label">Employees: which of these do you relate to?</span><p class="q">Pick up to 3 · n = 86</p>
   {bars([("Things fall through the cracks between people",40,34),("I’m mostly reacting: my plans rarely survive the day",33,28),("I’m always chasing people for answers or approvals",30,26),("I genuinely enjoy my day-to-day",22,19)])}</div>''',
-  "Most of the friction sits in the handoffs between people, not in the work itself. Clearer briefs, faster approvals and one place to see status save more time than another point tool.")
+  ('Fix briefs, approvals and status before adding another tool.', 'Most of the friction sits in the handoffs between people.', [('48%', 'are slowed by waiting for approvals'), ('38%', 'by rework from unclear briefs')]))
 
 page('''
 <span class="label">Takeaways</span>

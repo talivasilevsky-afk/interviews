@@ -72,11 +72,17 @@ h3{font-size:15.5px;line-height:1.35}
 .owner-only{border-top:1px solid var(--rule);padding-top:10px;display:grid;gap:8px}
 .owner-only .bar{grid-template-columns:260px 1fr 40px}
 
-/* so what */
-.sowhat{margin-top:auto;border-top:1.5px solid var(--line);padding-top:12px;display:grid;gap:6px;position:relative}
-.sowhat::before{content:"";position:absolute;left:0;top:-4.75px;width:8px;height:8px;background:var(--accent)}
-.sowhat .label{padding-left:16px}
-.sowhat p{max-width:60ch}
+/* so what: framed card, label set into the top edge */
+.sowhat{margin-top:auto;border:1.5px solid var(--ink);padding:22px 20px 16px;position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.sowhat .legend{position:absolute;top:-7px;left:16px;background:var(--cream);padding:0 8px}
+.sowhat .col{display:grid;gap:7px;align-content:start;min-width:0}
+.sowhat .purpose{font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.005em}
+.sowhat .voice-s{font-size:15px}
+.sowhat .reason{border-left:1px solid var(--rule);padding-left:20px}
+.stats2{display:flex;gap:20px}
+.stats2 .stat{flex:1;display:grid;gap:4px;align-content:start}
+.stats2 b{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.stats2 span{font-size:11px;color:var(--ink-2);line-height:1.35}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
