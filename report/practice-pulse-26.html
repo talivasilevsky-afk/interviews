@@ -75,7 +75,7 @@ h3{font-size:15.5px;line-height:1.35}
 .owner-only .bar{grid-template-columns:260px 1fr 40px}
 
 /* so what: framed card, label set into the top edge */
-.sowhat{margin-top:auto;border:1.5px solid var(--ink);padding:22px 20px 16px;position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.sowhat{margin-top:auto;border:1.5px solid var(--ink);padding:22px 20px 18px;position:relative;display:grid;grid-template-columns:1.7fr 1fr;gap:22px;align-items:center}
 .sowhat .legend{position:absolute;top:-7px;left:16px;background:var(--cream);padding:0 8px}
 .sowhat .col{display:grid;gap:7px;align-content:start;min-width:0}
 .sowhat .purpose{font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.005em}
@@ -129,11 +129,14 @@ h3{font-size:15.5px;line-height:1.35}
 .folio{position:absolute;left:60px;right:60px;bottom:28px;display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:8px}
 
 .masthead{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.sowhat .reason .stat{display:grid;gap:5px}
+.sowhat .reason b{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.sowhat .reason span{font-size:11.5px;color:var(--ink-2);line-height:1.35}
 </style></head><body><section class="page cover">
 <div class="cover-top"><span class="masthead">Practice Pulse ’26</span><span class="label">Research report</span></div>
 <div class="cover-main">
   <span class="label dim">The state of agency operations</span>
-  <h1 class="corner">AI already writes the copy. Agencies want it to run the business next.</h1>
+  <h1 class="corner">AI is part of every agency’s day. The question is where it goes next.</h1>
   <p class="voice-l">What 155 agency owners and teams told us about their working week.</p>
 </div>
 <div class="cover-line"><span class="ln"></span><span class="pt"></span></div>
@@ -179,7 +182,7 @@ h3{font-size:15.5px;line-height:1.35}
     <li><span>04</span>Owners and their teams aren’t feeling the same pain</li>
     <li><span>05</span>New business and big decisions still sit on the owner’s desk</li>
     <li><span>06</span>For teams, the drag is waiting, rework and things slipping between people</li>
-    <li><span><i class="ptm"></i></span>What this means for marketers</li>
+    <li><span><i class="ptm"></i></span>Questions to ask about your agency</li>
   </ol>
 </div>
 <footer class="folio"><span>Practice Pulse ’26 · The state of agency operations</span><span>02 / 10</span></footer></section><section class="page ">
@@ -199,9 +202,9 @@ h3{font-size:15.5px;line-height:1.35}
   <div class="panel"><span class="label">How often do you use AI at work?</span><p class="q">n = 152</p>
   <div class="stack" role="img" aria-label="Every day 80%, a few times a week 18%, weekly or less 2%"><span class="s c1" style="flex:80">80%</span><span class="s c2" style="flex:18">18%</span><span class="s c3" style="flex:2"></span></div><div class="key"><span><i class="c1"></i>Every day · 80%</span><span><i class="c2"></i>A few times a week · 18%</span><span><i class="c3"></i>Weekly or less · 2%</span></div></div>
 <div class="sowhat">
-  <span class="label legend">What it means for marketers</span>
-  <div class="col"><span class="label dim">Purpose</span><p class="purpose">Point AI at the parts of the business it hasn’t reached yet.</p><p class="voice-s">Reporting, status and decision data are where the next gains are.</p></div>
-  <div class="col reason"><span class="label dim">Reason</span><div class="stats2"><div class="stat"><b>80%</b><span>use AI every working day</span></div><div class="stat"><b>25%</b><span>use it for admin work</span></div></div></div>
+  <span class="label legend">For marketers</span>
+  <div class="col"><p class="purpose">Most agencies already use AI for the creative work. Far fewer use it for running the business.</p><p class="voice-s">Everyday use is high. Its reach is still narrow.</p></div>
+  <div class="col reason"><div class="stat"><b>25%</b><span>use AI for admin work</span></div></div>
 </div>
 <footer class="folio"><span>Practice Pulse ’26 · The state of agency operations</span><span>03 / 10</span></footer></section><section class="page ">
 <span class="label">Finding 02</span>
@@ -222,9 +225,9 @@ h3{font-size:15.5px;line-height:1.35}
 </div>
   <p class="note">Owners and employees saw slightly different lists. “Not asked” means that option wasn’t offered to that group.</p></div>
 <div class="sowhat">
-  <span class="label legend">What it means for marketers</span>
-  <div class="col"><span class="label dim">Purpose</span><p class="purpose">Talk about visibility and control to owners, and about protecting time to their teams.</p><p class="voice-s">The same help answers a different need for each.</p></div>
-  <div class="col reason"><span class="label dim">Reason</span><div class="stats2"><div class="stat"><b>71%</b><span>of owners would hand AI progress tracking</span></div><div class="stat"><b>53%</b><span>of employees want help prioritising tasks</span></div></div></div>
+  <span class="label legend">For marketers</span>
+  <div class="col"><p class="purpose">Owners and their teams picture AI helping in different places.</p><p class="voice-s">Owners think about the business. Teams think about their own week.</p></div>
+  <div class="col reason"><div class="stat"><b>95%</b><span>would hand at least one of these tasks to AI</span></div></div>
 </div>
 <footer class="folio"><span>Practice Pulse ’26 · The state of agency operations</span><span>04 / 10</span></footer></section><section class="page ">
 <span class="label">Finding 03</span>
@@ -242,9 +245,9 @@ h3{font-size:15.5px;line-height:1.35}
   <div class="panel"><span class="label">Employees: how would you feel working with an AI business assistant?</span><p class="q">n = 86</p>
   <div class="stack" role="img" aria-label="Embrace 22%, try 41%, cautious 35%, reluctant 2%"><span class="s c1" style="flex:22">22%</span><span class="s c2" style="flex:41">41%</span><span class="s c4" style="flex:35">35%</span><span class="s c3" style="flex:2"></span></div><div class="key"><span><i class="c1"></i>I’d embrace it · 22%</span><span><i class="c2"></i>I’d give it a fair try · 41%</span><span><i class="c4"></i>Cautious: show me first · 35%</span><span><i class="c3"></i>Reluctant · 2%</span></div></div>
 <div class="sowhat">
-  <span class="label legend">What it means for marketers</span>
-  <div class="col"><span class="label dim">Purpose</span><p class="purpose">Lead with proof of accuracy and safe data handling, not discounts.</p><p class="voice-s">Show the work: real examples, output people can check, and a human review before anything goes out.</p></div>
-  <div class="col reason"><span class="label dim">Reason</span><div class="stats2"><div class="stat"><b>54%</b><span>say the output isn’t good enough</span></div><div class="stat"><b>3%</b><span>say price is the problem</span></div></div></div>
+  <span class="label legend">For marketers</span>
+  <div class="col"><p class="purpose">Trust matters more than cost.</p><p class="voice-s">People want to see that the work is right before they hand it over.</p></div>
+  <div class="col reason"><div class="stat"><b>3%</b><span>say price is what holds them back</span></div></div>
 </div>
 <footer class="folio"><span>Practice Pulse ’26 · The state of agency operations</span><span>05 / 10</span></footer></section><section class="page ">
 <span class="label">Finding 04</span>
@@ -261,9 +264,9 @@ h3{font-size:15.5px;line-height:1.35}
 <div class="bar"><span class="lbl">Charging &amp; collecting payment</span><span class="tr"><span class="fill" style="width:49%"></span></span><span class="v">3.5</span></div>
 </div></div></div>
 <div class="sowhat">
-  <span class="label legend">What it means for marketers</span>
-  <div class="col"><span class="label dim">Purpose</span><p class="purpose">Pitch growth and decisions to the owner, and pace and coordination to the team.</p><p class="voice-s">Inside one agency, the person who buys and the people who use feel different problems.</p></div>
-  <div class="col reason"><span class="label dim">Reason</span><div class="stats2"><div class="stat"><b>4.9</b><span>of 7: owners’ frustration with winning new clients</span></div><div class="stat"><b>4.9 vs 3.0</b><span>workload frustration, employees vs owners</span></div></div></div>
+  <span class="label legend">For marketers</span>
+  <div class="col"><p class="purpose">The same agency can feel very different from the top and from inside the team.</p><p class="voice-s">Owners and employees rate the same areas quite differently.</p></div>
+  <div class="col reason"><div class="stat"><b>1.9 pts</b><span>gap between employees and owners on workload, on a 1–7 scale</span></div></div>
 </div>
 <footer class="folio"><span>Practice Pulse ’26 · The state of agency operations</span><span>06 / 10</span></footer></section><section class="page ">
 <span class="label">Finding 05</span>
@@ -285,9 +288,9 @@ h3{font-size:15.5px;line-height:1.35}
 <div class="bar"><span class="lbl">Things fall through the cracks more than I’d like</span><span class="tr"><span class="fill" style="width:17%"></span></span><span class="v">11 · 17%</span></div>
 </div></div>
 <div class="sowhat">
-  <span class="label legend">What it means for marketers</span>
-  <div class="col"><span class="label dim">Purpose</span><p class="purpose">Give owners back hours on new business and a clearer view of the numbers.</p><p class="voice-s">The owner is the bottleneck for growth.</p></div>
-  <div class="col reason"><span class="label dim">Reason</span><div class="stats2"><div class="stat"><b>70%</b><span>of owners run new business themselves</span></div><div class="stat"><b>94%</b><span>make strategic decisions themselves</span></div></div></div>
+  <span class="label legend">For marketers</span>
+  <div class="col"><p class="purpose">Owners carry growth and big decisions largely on their own.</p><p class="voice-s">Only a third say they generally feel on top of things.</p></div>
+  <div class="col reason"><div class="stat"><b>94%</b><span>of owners make strategic decisions themselves</span></div></div>
 </div>
 <footer class="folio"><span>Practice Pulse ’26 · The state of agency operations</span><span>07 / 10</span></footer></section><section class="page ">
 <span class="label">Finding 06</span>
@@ -312,20 +315,20 @@ h3{font-size:15.5px;line-height:1.35}
 <div class="bar"><span class="lbl">I genuinely enjoy my day-to-day</span><span class="tr"><span class="fill" style="width:22%"></span></span><span class="v">19 · 22%</span></div>
 </div></div>
 <div class="sowhat">
-  <span class="label legend">What it means for marketers</span>
-  <div class="col"><span class="label dim">Purpose</span><p class="purpose">Fix briefs, approvals and status before adding another tool.</p><p class="voice-s">Most of the friction sits in the handoffs between people.</p></div>
-  <div class="col reason"><span class="label dim">Reason</span><div class="stats2"><div class="stat"><b>48%</b><span>are slowed by waiting for approvals</span></div><div class="stat"><b>38%</b><span>by rework from unclear briefs</span></div></div></div>
+  <span class="label legend">For marketers</span>
+  <div class="col"><p class="purpose">For teams, most of the friction sits between people, not in the work itself.</p><p class="voice-s">Waiting and rework add up over a week.</p></div>
+  <div class="col reason"><div class="stat"><b>48%</b><span>are slowed down by waiting for approvals</span></div></div>
 </div>
 <footer class="folio"><span>Practice Pulse ’26 · The state of agency operations</span><span>08 / 10</span></footer></section><section class="page ">
 <span class="label">Takeaways</span>
-<h2 class="corner">What this means for marketers.</h2>
-<p class="voice-m">Five moves the answers point to.</p>
+<h2 class="corner">Questions to ask about your agency.</h2>
+<p class="voice-m">Five things the answers left us thinking about.</p>
 <div class="takes">
-  <div><span class="no">1</span><h3>Move AI from the content desk to the operations desk.</h3><p>Nearly everyone already uses AI for copy and research. The bigger untapped win is reporting, status tracking and decision data, and that is where owners say they want help.</p></div>
-  <div><span class="no">2</span><h3>Earn trust with accuracy and safe data handling.</h3><p>Quality and confidentiality are what hold people back, not price. Run pilots where every output gets a human review, and be open about where client data goes.</p></div>
-  <div><span class="no">3</span><h3>Fix the handoffs before adding tools.</h3><p>Approvals, unclear briefs and status that slips between people cost teams the most. One clear brief template and one place to see status can beat another app.</p></div>
-  <div><span class="no">4</span><h3>Free the owner for growth.</h3><p>New business is the top frustration for owners, and most still run it themselves. Every hour moved off oversight and admin is an hour back for pipeline.</p></div>
-  <div><span class="no">5</span><h3>Ask your team, not just yourself.</h3><p>Owners rate team coordination and workload far lower than their teams do. A short internal pulse check can show friction you can’t see from the top.</p></div>
+  <div><span class="no">1</span><h3>Where does AI show up in your agency today, and where doesn’t it?</h3><p>Nearly everyone uses it for research and content. Far fewer use it for the rest of the work.</p></div>
+  <div><span class="no">2</span><h3>What would your team need to see before trusting AI with more?</h3><p>Output quality and client confidentiality came up far more often than price.</p></div>
+  <div><span class="no">3</span><h3>Do you and your team see the same problems?</h3><p>Owners and employees rated the same areas quite differently.</p></div>
+  <div><span class="no">4</span><h3>Where does work wait in your agency?</h3><p>Approvals, unclear briefs and handoffs between people were the most common slowdowns.</p></div>
+  <div><span class="no">5</span><h3>How much of your growth depends on one person?</h3><p>Most owners still lead new business and make the big calls themselves.</p></div>
 </div>
 <footer class="folio"><span>Practice Pulse ’26 · The state of agency operations</span><span>09 / 10</span></footer></section><section class="page last">
 <span class="label">About this report</span>

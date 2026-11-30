@@ -65,7 +65,7 @@ page(f'''
 <div class="cover-top"><span class="masthead">Practice Pulse ’26</span><span class="label">Research report</span></div>
 <div class="cover-main">
   <span class="label dim">The state of agency operations</span>
-  <h1 class="corner">AI already writes the copy. Agencies want it to run the business next.</h1>
+  <h1 class="corner">AI is part of every agency’s day. The question is where it goes next.</h1>
   <p class="voice-l">What 155 agency owners and teams told us about their working week.</p>
 </div>
 <div class="cover-line"><span class="ln"></span><span class="pt"></span></div>
@@ -101,15 +101,15 @@ page(f'''
     <li><span>04</span>Owners and their teams aren’t feeling the same pain</li>
     <li><span>05</span>New business and big decisions still sit on the owner’s desk</li>
     <li><span>06</span>For teams, the drag is waiting, rework and things slipping between people</li>
-    <li><span><i class="ptm"></i></span>What this means for marketers</li>
+    <li><span><i class="ptm"></i></span>Questions to ask about your agency</li>
   </ol>
 </div>
 ''')
 
 def finding(no, title, voice, paras, panels, sowhat):
-    purpose, line, stats = sowhat
+    purpose, line, (num, cap) = sowhat
     ps = "".join(f"<p>{p}</p>" for p in paras)
-    st = "".join(f'<div class="stat"><b>{b}</b><span>{t}</span></div>' for b, t in stats)
+    st = f'<div class="stat"><b>{num}</b><span>{cap}</span></div>'
     page(f'''
 <span class="label">Finding {no}</span>
 <h2 class="corner">{title}</h2>
@@ -117,9 +117,9 @@ def finding(no, title, voice, paras, panels, sowhat):
 <div class="body">{ps}</div>
 {panels}
 <div class="sowhat">
-  <span class="label legend">What it means for marketers</span>
-  <div class="col"><span class="label dim">Purpose</span><p class="purpose">{purpose}</p><p class="voice-s">{line}</p></div>
-  <div class="col reason"><span class="label dim">Reason</span><div class="stats2">{st}</div></div>
+  <span class="label legend">For marketers</span>
+  <div class="col"><p class="purpose">{purpose}</p><p class="voice-s">{line}</p></div>
+  <div class="col reason">{st}</div>
 </div>
 ''')
 
@@ -130,7 +130,7 @@ finding("01", "AI is a daily habit, and it lives in the creative and research wo
   {bars([("Professional research",74,113),("Content creation: writing, marketing copy",72,109),("Business data analysis",70,107),("Design or visual assets",44,67),("Drafting client emails or proposals",36,55),("Admin: email, calendar, scheduling",25,38)])}</div>
   <div class="panel"><span class="label">How often do you use AI at work?</span><p class="q">n = 152</p>
   {stack([("Every day",80,"c1"),("A few times a week",18,"c2"),("Weekly or less",2,"c3")],"Every day 80%, a few times a week 18%, weekly or less 2%")}</div>''',
-  ('Point AI at the parts of the business it hasn’t reached yet.', 'Reporting, status and decision data are where the next gains are.', [('80%', 'use AI every working day'), ('25%', 'use it for admin work')]))
+  ('Most agencies already use AI for the creative work. Far fewer use it for running the business.', 'Everyday use is high. Its reach is still narrow.', ('25%', 'use AI for admin work')))
 
 finding("02", "The next handoff is operations, and owners want it most.",
   "Only 5% would hand none of these tasks to AI.",
@@ -139,7 +139,7 @@ finding("02", "The next handoff is operations, and owners want it most.",
   <div class="legend"><span><i class="o"></i>Owners & partners</span><span><i class="e"></i>Employees</span></div>
   {pairs([("Pulling together data & insights for decisions",80,78),("Tracking progress, deadlines & team alignment",71,29),("Invoicing, financial paperwork & chasing payments",62,None),("Prioritising & organising my tasks",None,53),("Drafting documents, proposals & client comms",45,38),("Email, calendar & meeting scheduling",42,30),("Lead generation",41,None),("Overseeing work quality & professional research",33,13)])}
   <p class="note">Owners and employees saw slightly different lists. “Not asked” means that option wasn’t offered to that group.</p></div>''',
-  ('Talk about visibility and control to owners, and about protecting time to their teams.', 'The same help answers a different need for each.', [('71%', 'of owners would hand AI progress tracking'), ('53%', 'of employees want help prioritising tasks')]))
+  ('Owners and their teams picture AI helping in different places.', 'Owners think about the business. Teams think about their own week.', ('95%', 'would hand at least one of these tasks to AI')))
 
 finding("03", "Quality is the barrier. Price isn’t.",
   "Three in four hesitant employees say the same thing: they don’t trust it to get things right.",
@@ -149,7 +149,7 @@ finding("03", "Quality is the barrier. Price isn’t.",
   {bars([("The output isn’t good enough",54,77),("Data safety & client confidentiality",41,58),("I prefer working with humans",23,33),("Too much effort to learn & set up",10,14),("Too expensive",3,4)])}</div>
   <div class="panel"><span class="label">Employees: how would you feel working with an AI business assistant?</span><p class="q">n = 86</p>
   {stack([("I’d embrace it",22,"c1"),("I’d give it a fair try",41,"c2"),("Cautious: show me first",35,"c4"),("Reluctant",2,"c3")],"Embrace 22%, try 41%, cautious 35%, reluctant 2%")}</div>''',
-  ('Lead with proof of accuracy and safe data handling, not discounts.', 'Show the work: real examples, output people can check, and a human review before anything goes out.', [('54%', 'say the output isn’t good enough'), ('3%', 'say price is the problem')]))
+  ('Trust matters more than cost.', 'People want to see that the work is right before they hand it over.', ('3%', 'say price is what holds them back')))
 
 finding("04", "Owners and their teams aren’t feeling the same pain.",
   "On every area both groups rated, employees were more frustrated.",
@@ -160,7 +160,7 @@ finding("04", "Owners and their teams aren’t feeling the same pain.",
   {dumbbell()}
   <div class="owner-only"><span class="label">Owners only</span>
   {bars([("New clients & a steady stream of work",70,None),("Making informed strategic decisions",60,None),("Charging & collecting payment",49,None)], top=0).replace('%</span>','</span>').replace('<span class="v">70</span>','<span class="v">4.9</span>').replace('<span class="v">60</span>','<span class="v">4.2</span>').replace('<span class="v">49</span>','<span class="v">3.5</span>')}</div></div>''',
-  ('Pitch growth and decisions to the owner, and pace and coordination to the team.', 'Inside one agency, the person who buys and the people who use feel different problems.', [('4.9', 'of 7: owners’ frustration with winning new clients'), ('4.9 vs 3.0', 'workload frustration, employees vs owners')]))
+  ('The same agency can feel very different from the top and from inside the team.', 'Owners and employees rate the same areas quite differently.', ('1.9 pts', 'gap between employees and owners on workload, on a 1–7 scale')))
 
 finding("05", "New business and big decisions still sit on the owner’s desk.",
   "Only a third of owners say they generally feel on top of things.",
@@ -172,7 +172,7 @@ finding("05", "New business and big decisions still sit on the owner’s desk.",
   </div>
   <div class="panel"><span class="label">Owners: which of these do you relate to?</span><p class="q">Pick up to 3 · n = 66</p>
   {bars([("I generally feel I’m on top of things",32,21),("I really enjoy the managerial side of my work",30,20),("I’m wasting time chasing people: employees, vendors, clients",26,17),("I’m busy putting out fires",20,13),("I spend more time managing than doing the work I love",18,12),("Things fall through the cracks more than I’d like",17,11)])}</div>''',
-  ('Give owners back hours on new business and a clearer view of the numbers.', 'The owner is the bottleneck for growth.', [('70%', 'of owners run new business themselves'), ('94%', 'make strategic decisions themselves')]))
+  ('Owners carry growth and big decisions largely on their own.', 'Only a third say they generally feel on top of things.', ('94%', 'of owners make strategic decisions themselves')))
 
 finding("06", "For teams, the drag is waiting, rework and things slipping between people.",
   "Four in ten say things fall through the cracks between people.",
@@ -181,18 +181,18 @@ finding("06", "For teams, the drag is waiting, rework and things slipping betwee
   {bars([("Waiting for answers or approvals",48,41),("Rework from unclear briefs or last-minute changes",38,33),("Juggling too many tools & systems",35,30),("Too many meetings & interruptions",35,30),("Unclear or shifting priorities",31,27),("Chasing people for inputs I need",29,25),("Admin: emails, scheduling, reporting",22,19)])}</div>
   <div class="panel"><span class="label">Employees: which of these do you relate to?</span><p class="q">Pick up to 3 · n = 86</p>
   {bars([("Things fall through the cracks between people",40,34),("I’m mostly reacting: my plans rarely survive the day",33,28),("I’m always chasing people for answers or approvals",30,26),("I genuinely enjoy my day-to-day",22,19)])}</div>''',
-  ('Fix briefs, approvals and status before adding another tool.', 'Most of the friction sits in the handoffs between people.', [('48%', 'are slowed by waiting for approvals'), ('38%', 'by rework from unclear briefs')]))
+  ('For teams, most of the friction sits between people, not in the work itself.', 'Waiting and rework add up over a week.', ('48%', 'are slowed down by waiting for approvals')))
 
 page('''
 <span class="label">Takeaways</span>
-<h2 class="corner">What this means for marketers.</h2>
-<p class="voice-m">Five moves the answers point to.</p>
+<h2 class="corner">Questions to ask about your agency.</h2>
+<p class="voice-m">Five things the answers left us thinking about.</p>
 <div class="takes">
-  <div><span class="no">1</span><h3>Move AI from the content desk to the operations desk.</h3><p>Nearly everyone already uses AI for copy and research. The bigger untapped win is reporting, status tracking and decision data, and that is where owners say they want help.</p></div>
-  <div><span class="no">2</span><h3>Earn trust with accuracy and safe data handling.</h3><p>Quality and confidentiality are what hold people back, not price. Run pilots where every output gets a human review, and be open about where client data goes.</p></div>
-  <div><span class="no">3</span><h3>Fix the handoffs before adding tools.</h3><p>Approvals, unclear briefs and status that slips between people cost teams the most. One clear brief template and one place to see status can beat another app.</p></div>
-  <div><span class="no">4</span><h3>Free the owner for growth.</h3><p>New business is the top frustration for owners, and most still run it themselves. Every hour moved off oversight and admin is an hour back for pipeline.</p></div>
-  <div><span class="no">5</span><h3>Ask your team, not just yourself.</h3><p>Owners rate team coordination and workload far lower than their teams do. A short internal pulse check can show friction you can’t see from the top.</p></div>
+  <div><span class="no">1</span><h3>Where does AI show up in your agency today, and where doesn’t it?</h3><p>Nearly everyone uses it for research and content. Far fewer use it for the rest of the work.</p></div>
+  <div><span class="no">2</span><h3>What would your team need to see before trusting AI with more?</h3><p>Output quality and client confidentiality came up far more often than price.</p></div>
+  <div><span class="no">3</span><h3>Do you and your team see the same problems?</h3><p>Owners and employees rated the same areas quite differently.</p></div>
+  <div><span class="no">4</span><h3>Where does work wait in your agency?</h3><p>Approvals, unclear briefs and handoffs between people were the most common slowdowns.</p></div>
+  <div><span class="no">5</span><h3>How much of your growth depends on one person?</h3><p>Most owners still lead new business and make the big calls themselves.</p></div>
 </div>
 ''')
 
