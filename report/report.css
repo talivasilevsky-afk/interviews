@@ -1,4 +1,4 @@
-/* Toppia — Practice Pulse '26 print report. A4 pages; Cream ground, Deep purple ink, one Ochre point per page. */
+/* Practice Pulse '26 print report. A4 pages; Cream ground, Deep purple ink, one Ochre point per page. */
 @page { size: A4; margin: 0; }
 :root{
   --cream:#f6f0e6; --paper:#fbf8f2; --warm:#f0e7d6; --ink:#2a1e33; --plum:#3f2c4b; --muted:#aba4a8;
@@ -119,3 +119,5 @@ h3{font-size:15.5px;line-height:1.35}
 
 /* folio */
 .folio{position:absolute;left:60px;right:60px;bottom:28px;display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:8px}
+
+.masthead{font-size:22px;font-weight:600;letter-spacing:-.01em}

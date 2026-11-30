@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Build the Practice Pulse '26 state-of report (Toppia brand) as print HTML, then PDF via render_pdf.js.
+"""Build the Practice Pulse '26 state-of report (survey visual style) as print HTML, then PDF via render_pdf.js.
 All figures are aggregates from the survey (155 agency respondents past screening). No personal data."""
 import pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent
-WORDMARK = (ROOT / "toppia-wordmark-primary.svg").read_text()
-WORDMARK_EXT = (ROOT / "toppia-wordmark-extended.svg").read_text()
 
 def bars(rows, top=None):
     """rows: (label, pct, count_or_None). top: index highlighted in ochre (default: max)."""
@@ -64,7 +62,7 @@ def page(body, cls="", folio=True):
 
 # ---------- cover ----------
 page(f'''
-<div class="cover-top"><div class="wm">{WORDMARK}</div><span class="label">Practice Pulse ’26 · Research report</span></div>
+<div class="cover-top"><span class="masthead">Practice Pulse ’26</span><span class="label">Research report</span></div>
 <div class="cover-main">
   <span class="label dim">The state of agency operations</span>
   <h1 class="corner">AI already writes the copy. Agencies want it to run the business next.</h1>
@@ -203,8 +201,8 @@ page(f'''
 </div>
 <div class="back">
   <div class="cover-line"><span class="ln"></span><span class="pt"></span></div>
-  <div class="wm-ext">{WORDMARK_EXT}</div>
-  <p class="body-s">Practice Pulse ’26 is a research project by Toppia.</p>
+  <p class="masthead">Practice Pulse ’26</p>
+  <p class="body-s">The state of agency operations · December 2026</p>
 </div>
 ''', "last")
 
